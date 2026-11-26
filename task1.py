@@ -1,10 +1,14 @@
 from enum import Enum
-class Type(Enum):
+
+
+class WeatherType(Enum):
     SUNNY = 1
     CLOUDY = 2
     RAINY = 3
     FOGGY = 4
     SNOWY = 5
+
+
 def decorator(func):
     def wrapper(*args, **kwargs):
         print("Починаємо")
@@ -14,15 +18,14 @@ def decorator(func):
         print("Закінчили")
     return wrapper
 
-class Weather:
-    def __init__(self, day, city, country, temp, humidity, wind_speed, type):
+def __init__(self, day, city, country, temp, humidity, wind_speed, weather_type):
         self.day = day
         self.city = city
         self.country = country
         self.temp = temp
         self.humidity = humidity
         self.wind_speed = wind_speed
-        self.type = type
+        self.weather_type = weather_type
 
     def __del__(self):
         print("Запис видалено:", self.day, self.city)
@@ -59,6 +62,8 @@ class WeatherCalendar:
 
     def sort_by_day(self):
         self.records.sort(key=lambda w: w.day)
+
+
 @decorator
 def find_max_temperature(records, day):
     max_temp = None
